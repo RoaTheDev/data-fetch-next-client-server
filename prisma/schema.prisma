@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+  price Decimal @db.Money
+  qty   Int     @default(0)
+
+  product_categoryies ProductCategory[]
+
+  @@map("products")
+}
+
+model Category {
+  id                  Int               @id @default(autoincrement())
+  name                String            @unique @db.VarChar(255)
+  product_categoryies ProductCategory[]
+
+  @@map("categories")
+}
+
+model ProductCategory {
+  product_id  Int
+  category_id Int
+  products    Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  categories  Category @relation(fields: [category_id], references: [id], onDelete: NoAction)
+
+  @@unique([product_id, category_id], map: "uix_prod_cate_id")
+  @@id([category_id, product_id])
+  @@map("product_categories")
+}
