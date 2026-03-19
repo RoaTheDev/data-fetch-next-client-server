@@ -20,6 +20,9 @@ importers:
       prisma:
         specifier: ^7.5.0
         version: 7.5.0(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3)
+      prisma-test-v2:
+        specifier: 'link:'
+        version: 'link:'
       react:
         specifier: 19.2.4
         version: 19.2.4

@@ -7,6 +7,12 @@ One for get all products and the other for get by id
 
 
 
+### Install Dep
+
+```shell
+pnpm i
+```
+
 ###
 
 ```dotenv
