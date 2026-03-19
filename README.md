@@ -13,7 +13,7 @@ One for get all products and the other for get by id
 pnpm i
 ```
 
-###
+### Database connection
 
 ```dotenv
 DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
